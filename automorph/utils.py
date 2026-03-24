@@ -89,7 +89,7 @@ def check_unpack_model_weights(model_type, save_path):
 def resolve_device():
     if torch.cuda.is_available():
         device = 'cuda'
-    elif torch.backend.mps.is_available():
+    elif torch.backends.mps.is_available():
         device = 'mps'
     else:
         device = 'cpu'
