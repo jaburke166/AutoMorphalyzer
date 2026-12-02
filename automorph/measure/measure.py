@@ -460,11 +460,11 @@ def merge_results(all_cfp_dict, all_disc_metrics, output_directory):
     disc_df = utils.nested_dict_to_df(all_disc_metrics).reset_index()
     disc_df.rename({'index':'Filename'}, axis=1, inplace=True)
     disc_df = disc_df[['Filename']+DISC_COLS]
-    disc_df['img_name'] = disc_df.Filename.str.split('.', expand=True)[0]
+    disc_df['img_name'] = disc_df.Filename.str.rsplit('.', n=1).str[0]
 
     # Merge with quality on filename to add correct file extension
     quickqual_df = pd.read_csv(os.path.join(output_directory, 'M0', 'crop_info.csv'))[['Name', 'quality']]
-    quickqual_df['img_name'] = quickqual_df.Name.str.split('.', expand=True)[0]
+    quickqual_df['img_name'] = quickqual_df.Name.str.rsplit('.', n=1).str[0]
     metric_df = disc_df.merge(quickqual_df, on='img_name')
     metric_df.drop(['Name', 'img_name'], axis=1, inplace=True)
     metric_df.rename({'quality':'QuickQual_quality'}, axis=1, inplace=True)
@@ -640,7 +640,7 @@ def feature_measurement(image_list, output_directory):
     if len(manual_annotation_paths) > 0:
         for path in manual_annotation_paths:
             path_fname = os.path.split(path)[1]
-            used_path = os.path.join(annotate_directory, path_fname.split(".")[0]+"_used.nii.gz")
+            used_path = os.path.join(annotate_directory, path_fname[:-len(".nii.gz")]+"_used.nii.gz")
             if os.path.exists(used_path):
                 os.remove(used_path)
             os.rename(path, used_path)

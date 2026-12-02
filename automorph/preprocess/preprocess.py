@@ -94,8 +94,8 @@ def preprocess_dataset(input_path, image_list, save_path):
             quality.append(q)
 
             # Write out image
-            prep.imwrite(os.path.join(save_path, 'M0', 'images', image_path.split('.')[0] + '.png'), r_img)
-            name_list.append(image_path.split('.')[0] + '.png')
+            prep.imwrite(os.path.join(save_path, 'M0', 'images', os.path.splitext(image_path)[0] + '.png'), r_img)
+            name_list.append(os.path.splitext(image_path)[0] + '.png')
         except Exception as e:
             msg = f"Error preprocessing {image_path}. Outputting error recieved:"
             print(msg)

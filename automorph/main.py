@@ -26,7 +26,19 @@ def run(args):
     image_list = []
     for typ in ['.bmp', 'png', '.jpg', '.jpeg']:
         image_list += list(Path(f'{AUTOMORPH_DATA}').glob(f'*{typ}'))
-    image_list = [os.path.split(str(p))[1] for p in image_list]
+    image_list = sorted(os.path.split(str(p))[1] for p in image_list)
+
+    # Outputs are named by file stem, so images sharing a stem (e.g. 1.png and 1.jpg)
+    # would overwrite each other. Keep the first and skip the rest.
+    seen_stems, unique_list = set(), []
+    for fname in image_list:
+        stem = os.path.splitext(fname)[0]
+        if stem in seen_stems:
+            print(f"WARNING: Skipping {fname} as another image already has the name '{stem}'. Rename it to analyse it.")
+            continue
+        seen_stems.add(stem)
+        unique_list.append(fname)
+    image_list = unique_list
     N = len(image_list)
 
     # Check to see if there are any files to process
