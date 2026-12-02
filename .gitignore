@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# macOS archive artifacts
+__MACOSX/
+.DS_Store
+
+# Office lock files
+~$*
+
+# Model weights (large, downloaded separately)
+automorph/segment/*/model_weights/
+
+# Pipeline output
+example_data/test_output/
